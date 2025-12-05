@@ -1,0 +1,406 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Todo List",
+    "version": "1",
+    "description": "Open api for todolist api",
+    "termsOfService": "https://www.help.com",
+    "contact": {
+      "name": "sep sarip",
+      "email": "example@gmail.com",
+      "url": "https://www.example.com"
+    },
+    "license": {
+      "name": "APACHE 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "servers": [
+    {
+      "description": "Todolist Restful API servers",
+      "url": "https://{Environment}.example.com/api/v1",
+      "variables": {
+        "Environment": {
+          "description": "Server Environment",
+          "default": "dev",
+          "enum": ["dev", "qa", "prod"]
+        }
+      }
+    }
+  ],
+  "externalDocs": {
+    "description": "Youtube Sep Sarip",
+    "url": "https://www.youtube.com/@sepsariphidayattuloh"
+  },
+  "paths": {
+    "/todolist": {
+      "get": {
+        "security": [
+          {
+            "TodolistAuth": []
+          }
+        ],
+        "tags": ["Todolist"],
+        "summary": "Get all todolist",
+        "description": "Get all active todolit by default",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "include_done",
+            "required": false,
+            "description": "Is include done todolist",
+            "schema": {
+              "type": "boolean",
+              "nullable": true,
+              "default": false
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "description": "Filter todolist by name",
+            "schema": {
+              "type": "string",
+              "nullable": true,
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "examples": {
+              "java": {
+                "description": "example name java",
+                "value": "java"
+              },
+              "php": {
+                "description": "example name php",
+                "value": "php"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success get all todolist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArrayTodolist"
+                },
+                "examples": {
+                  "success": {
+                    "description": "example success get all todolist",
+                    "value": [
+                      {
+                        "id": "1",
+                        "name": "java",
+                        "priority": 1,
+                        "tags": ["backend", "spring"]
+                      },
+                      {
+                        "id": "2",
+                        "name": "php",
+                        "priority": 2,
+                        "tags": ["backend", "laravel"]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "security": [
+          {
+            "TodolistAuth": []
+          }
+        ],
+        "tags": ["Todolist"],
+        "summary": "Create new todolist",
+        "description": "Create new todolist to db",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrUpdateTodolist"
+              },
+              "examples": {
+                "java": {
+                  "description": "example create todolist java",
+                  "value": {
+                    "name": "java",
+                    "priority": 1,
+                    "tags": ["backend", "spring"]
+                  }
+                },
+                "php": {
+                  "description": "example create todolist php",
+                  "value": {
+                    "name": "php",
+                    "priority": 2,
+                    "tags": ["backend", "laravel"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "success create todolist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Todolist"
+                },
+                "examples": {
+                  "java": {
+                    "description": "success create java todolist",
+                    "value": {
+                      "id": "1",
+                      "name": "java",
+                      "priority": 1,
+                      "tags": ["backend", "spring"]
+                    }
+                  },
+                  "php": {
+                    "description": "success create php todolist",
+                    "value": {
+                      "id": "2",
+                      "name": "php",
+                      "priority": 2,
+                      "tags": ["backend", "laravel"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/todolist/{todolistId}": {
+      "put": {
+        "security": [
+          {
+            "TodolistAuth": []
+          }
+        ],
+        "tags": ["Todolist"],
+        "summary": "Update existing todolist",
+        "description": "Update existing todolist by todolist id",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TodolistId"
+          }
+        ],
+
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrUpdateTodolist"
+              },
+              "examples": {
+                "java": {
+                  "description": "example create todolist java",
+                  "value": {
+                    "name": "java",
+                    "priority": 1,
+                    "tags": ["backend", "spring"]
+                  }
+                },
+                "php": {
+                  "description": "example create todolist php",
+                  "value": {
+                    "name": "php",
+                    "priority": 2,
+                    "tags": ["backend", "laravel"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "success update todolist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Todolist"
+                },
+                "examples": {
+                  "java": {
+                    "description": "success update java todolist",
+                    "value": {
+                      "id": "1",
+                      "name": "java",
+                      "priority": 1,
+                      "tags": ["backend", "spring"]
+                    }
+                  },
+                  "php": {
+                    "description": "success update php todolist",
+                    "value": {
+                      "id": "2",
+                      "name": "php",
+                      "priority": 2,
+                      "tags": ["backend", "laravel"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "security": [
+          {
+            "TodolistAuth": []
+          }
+        ],
+        "tags": ["Todolist"],
+        "summary": "Delete existing todolist by id",
+        "description": "Delete existing todolist by todolist id",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/TodolistId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "success delete todolist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "examples": {
+                  "success": {
+                    "description": "success delete todolist",
+                    "value": {
+                      "success": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "failed delete not found todolist",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "examples": {
+                  "failed": {
+                    "description": "failed delete todolist",
+                    "value": {
+                      "success": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "TodolistId": {
+        "in": "path",
+        "name": "todolistId",
+        "required": true,
+        "description": "todolist id for update",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "examples": {
+          "java": {
+            "description": "sample todolist id for java",
+            "value": "1"
+          },
+          "php": {
+            "description": "sample todolist id for php",
+            "value": "2"
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Todolist": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "number",
+            "format": "int32"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CreateOrUpdateTodolist": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "number",
+            "format": "int32"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ArrayTodolist": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Todolist"
+        }
+      }
+    },
+    "securitySchemes": {
+      "TodolistAuth": {
+        "description": "Authentication for todolist RESTFul API",
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY"
+      }
+    }
+  }
+}
